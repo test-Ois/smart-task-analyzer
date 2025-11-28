@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Smart Task Analyzer</title>
+  <!-- main stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <main class="container">
+
+    <!-- app header -->
+    <header>
+      <h1>Smart Task Analyzer</h1>
+      <p class="muted">Paste tasks JSON or add a single task — then analyze priorities.</p>
+    </header>
+
+    <!-- strategy selector + actions -->
+    <section class="panel">
+      <div class="flex-row">
+
+        <div class="left">
+          <label for="strategy">Sorting Strategy</label>
+          <select id="strategy">
+            <option value="smart">Smart Balance (default)</option>
+            <option value="fast">Fastest Wins</option>
+            <option value="impact">High Impact</option>
+            <option value="deadline">Deadline Driven</option>
+          </select>
+        </div>
+
+        <div class="right">
+          <!-- button IDs used in scripts.js -->
+          <button id="analyzeBtn" class="btn primary">Analyze Tasks</button>
+          <button id="suggestBtn" class="btn">Suggest Top 3</button>
+          <button id="resetBtn" class="btn ghost">Reset</button>
+        </div>
+
+      </div>
+
+      <div class="two-col">
+        
+        <!-- bulk JSON input -->
+        <div class="input-area">
+          <h3>Tasks JSON (bulk)</h3>
+          <textarea id="tasksJson" rows="14"></textarea>
+          <div class="hint">Example JSON loaded by default.</div>
+        </div>
+
+        <!-- single task input (appends to JSON) -->
+        <div class="single-input">
+          <h3>Add Single Task</h3>
+          <input id="t_title" placeholder="Title" />
+          <input id="t_due" type="date" />
+          <input id="t_hours" type="number" step="0.5" placeholder="Estimated hours" />
+          <input id="t_importance" type="number" min="1" max="10" placeholder="Importance (1–10)" />
+          <input id="t_dependencies" placeholder="Dependencies (IDs)" />
+          <button id="addTaskBtn" class="btn">Add to JSON</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- results container -->
+    <section class="panel" id="outputPanel">
+      <h2>Results</h2>
+      <div id="feedback" class="feedback"></div>
+      <div id="output" class="output"></div>
+    </section>
+
+    <footer>
+      <small>Smart Task Analyzer — Django Backend</small>
+    </footer>
+
+  </main>
+
+  <!-- main app script -->
+  <script src="scripts.js"></script>
+</body>
+</html>

@@ -15,7 +15,6 @@ A lightweight task-prioritization system built using Django REST Framework (back
 - Sorting strategy support
 - Responsive UI
 - Priority color badges
-- Beginner-friendly CSS
 
 ## 🛠 Tech Stack
 **Backend:** Python 3, Django 5, Django REST Framework, django-cors-headers  
@@ -134,4 +133,4 @@ Smart Task Analyzer fulfills the assignment requirement of:
 ## 👤 Developer
 Qayoom Akhtar  
 CSE — Chandigarh University  
-2025
+2026
